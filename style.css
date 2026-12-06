@@ -28,6 +28,7 @@ header.top nav a:hover,header.top nav a[aria-current]{color:var(--blue)}
 
 .intro{display:grid;grid-template-columns:var(--margin) 1fr;gap:0 2rem;margin-bottom:3.5rem}
 .intro .mark{width:4.25rem;height:4.25rem;border:1.5px solid var(--blue);color:var(--blue);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:1.35rem;letter-spacing:.04em}
+.page-h1{font-weight:400;font-size:1.7rem;line-height:1.2;margin:1.5rem 0 1rem}
 .intro h1{font-weight:400;font-size:2.1rem;line-height:1.2;margin:0 0 1rem}
 .intro p{margin:0 0 1rem;max-width:36rem}
 
