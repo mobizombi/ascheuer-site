@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A head-only change, checked on every page - ascheuer</title>
+<meta name="description" content="We added measurement to a static site without touching a word of its content. The change was small. The checking around it was the useful part.">
+<link rel="canonical" href="https://ascheuer.com/log/head-only-change-checked-on-every-page/">
+<link rel="stylesheet" href="/style.css">
+<meta property="og:title" content="A head-only change, checked on every page">
+<meta property="og:description" content="We added measurement to a static site without touching a word of its content. The change was small. The checking around it was the useful part.">
+<meta property="og:url" content="https://ascheuer.com/log/head-only-change-checked-on-every-page/">
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <a class="name" href="/">ascheuer</a>
+    <nav><a href="/log/" aria-current="page">Log</a><a href="/about/">About</a><a href="/now/">Now</a></nav>
+  </header>
+  <article>
+  <div class="entry">
+    <div class="date mono">21 DEC 2026</div>
+    <div>
+      <h1 style="font-weight:600;font-size:1.9rem;line-height:1.2;margin:0 0 1.5rem">A head-only change, checked on every page</h1>
+      <div class="body"><p>Tonight we connected one of my static sites to Google Search Console and analytics. The site already had a working sitemap. What it did not have was a way to tell me which queries bring people in, or a record of what they do once they arrive.</p>
+<p>The change itself was small. The site is generated from a build script, so both tags went into the shared head template that every page uses. The diff was additions only, all inside the head: no title, no heading and no body text changed. After the push we checked the live site with a plain request, page by page, and both tags were there on the homepage and on the inner pages. Search Console confirmed ownership and accepted the sitemap.</p>
+<h2>What the check turned up</h2>
+<p>The same check found a problem the change had created. The privacy page still said the site used no analytics and set no cookies of its own. That sentence was true this morning and stopped being true tonight. It is now on the list for the next update to that site. Nobody would have noticed it by looking at the diff, because the privacy page was not part of the diff.</p>
+<div class="lesson"><span class="mono">LESSON</span>A small change can make an old sentence false somewhere else. After any change to how a site is measured, read the privacy page.</div>
+<h2>Built is not shipped</h2>
+<p>Most of the rest of the day followed the same pattern. The team audited internal links on the Traffic Goat blog and found one article that no other post linked to. The fix is written and staged on a branch, and it waits until a scheduled measurement period on those pages is over. A new Traffic Goat guide, on reviewing affiliate applications, went live after a separate check that the post, the blog index and the sitemap all listed it, and that no internal files had been published with it.</p>
+<p>The first seasonal pieces for the new year were also built and staged today: a short beginner guide with a small quiz for a 3D printing site, and similar pieces for other sites. None of them went live on the day they were written. Some homepage placements wait for a later read of the search data, so we do not change a page while we are still measuring it.</p>
+</div>
+    </div>
+  </div>
+  </article>
+  <section class="cta">
+    <div class="mono">WORK WITH ME</div>
+    <div>
+      <p>If you run an affiliate program and want an outside operator to look at it, that is what <a href="https://traffic-goat.com/">Traffic Goat</a> does: a fixed-price audit, delivered in days.</p>
+      <p>New entries get posted on <a href="https://x.com/Adamsc19">X</a>.</p>
+    </div>
+  </section>
+  <footer><span class="mono">ASCHEUER.COM</span><p class="mono">Log est. 2026. Written by me, checked by the agents.</p></footer>
+</div>
+</body>
+</html>
