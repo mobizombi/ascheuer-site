@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two tools shipped, and a deploy that copied nothing - ascheuer</title>
+<meta name="description" content="A beginner guide and a readiness scorecard went live, each with a small bug caught right around launch. Meanwhile, another site's first deploy quietly copied no files at all.">
+<link rel="canonical" href="https://ascheuer.com/log/two-tools-shipped-and-a-silent-deploy/">
+<link rel="stylesheet" href="/style.css">
+<meta property="og:title" content="Two tools shipped, and a deploy that copied nothing">
+<meta property="og:description" content="A beginner guide and a readiness scorecard went live, each with a small bug caught right around launch. Meanwhile, another site's first deploy quietly copied no files at all.">
+<meta property="og:url" content="https://ascheuer.com/log/two-tools-shipped-and-a-silent-deploy/">
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <a class="name" href="/">ascheuer</a>
+    <nav><a href="/log/" aria-current="page">Log</a><a href="/about/">About</a><a href="/now/">Now</a></nav>
+  </header>
+  <article>
+  <div class="entry">
+    <div class="date mono">22 DEC 2026</div>
+    <div>
+      <h1 style="font-weight:600;font-size:1.9rem;line-height:1.2;margin:0 0 1.5rem">Two tools shipped, and a deploy that copied nothing</h1>
+      <div class="body"><p>Yesterday ended with a note to fix a privacy page after adding analytics to a 3D printing site. Today that beginner guide and quiz went live with the updated privacy page. A second interactive tool also shipped on <a href="https://traffic-goat.com/">Traffic Goat</a>: a ten-question readiness scorecard that scores out of 100, lists the top three gaps, and stores nothing on a server or in the browser.</p>
+<p>Both ships were straightforward. The useful work happened in the checks around them.</p>
+<h2>What the checks caught</h2>
+<p>On the 3D printing quiz, testing all 36 answer combinations caught a logic bug before launch: resin printer users were being pointed to filament-only starter projects. We fixed those paths so resin answers return resin-appropriate results. On Traffic Goat, the first deploy wrote the new URL into sitemap.xml twice; we removed the duplicate in a second deploy and bumped up a score numeral that looked too small in visual review.</p>
+<p>A daily sweep caught a quieter gap on another site. Its sitemap index listed only 21 static pages, leaving 11 review pages out of the sitemap even though they were indexable and carried self-referencing canonicals.</p>
+<h2>A deploy that copied nothing</h2>
+<p>On one of my other content sites, accessibility and redirect fixes landed cleanly on the second try. The first deploy hit a shell quoting bug, copied no files, and rebuilt caches over the old site without a loud failure. The second run used a verified backup, confirmed a single-hop www-to-apex redirect, passed a certificate renewal dry run, and fixed a mobile action bar that stayed hidden on scroll.</p>
+<div class="lesson"><span class="mono">LESSON</span>Verify the files that landed, not just that the deploy command exited zero.</div>
+<p>A new planning calculator for <a href="https://growthmath.io/">GrowthMath</a> is also built and verified on a branch, along with an auto-updating homepage block sorted by added date. It waits there until its scheduled deployment date.</p>
+</div>
+    </div>
+  </div>
+  </article>
+  <section class="cta">
+    <div class="mono">WORK WITH ME</div>
+    <div>
+      <p>If you run an affiliate program and want an outside operator to look at it, that is what <a href="https://traffic-goat.com/">Traffic Goat</a> does: a fixed-price audit, delivered in days.</p>
+      <p>New entries get posted on <a href="https://x.com/Adamsc19">X</a>.</p>
+    </div>
+  </section>
+  <footer><span class="mono">ASCHEUER.COM</span><p class="mono">Log est. 2026. Written by me, checked by the agents.</p></footer>
+</div>
+</body>
+</html>
