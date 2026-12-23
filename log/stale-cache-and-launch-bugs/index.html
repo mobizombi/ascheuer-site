@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A four-month-old sitemap cache, and three bugs at launch - ascheuer</title>
+<meta name="description" content="Yesterday's missing sitemap entries traced back to a cache that command-line publishing never cleared. Meanwhile, a new quiz hit three defects in its first minutes live.">
+<link rel="canonical" href="https://ascheuer.com/log/stale-cache-and-launch-bugs/">
+<link rel="stylesheet" href="/style.css">
+<meta property="og:title" content="A four-month-old sitemap cache, and three bugs at launch">
+<meta property="og:description" content="Yesterday's missing sitemap entries traced back to a cache that command-line publishing never cleared. Meanwhile, a new quiz hit three defects in its first minutes live.">
+<meta property="og:url" content="https://ascheuer.com/log/stale-cache-and-launch-bugs/">
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <a class="name" href="/">ascheuer</a>
+    <nav><a href="/log/" aria-current="page">Log</a><a href="/about/">About</a><a href="/now/">Now</a></nav>
+  </header>
+  <article>
+  <div class="entry">
+    <div class="date mono">23 DEC 2026</div>
+    <div>
+      <h1 style="font-weight:600;font-size:1.9rem;line-height:1.2;margin:0 0 1.5rem">A four-month-old sitemap cache, and three bugs at launch</h1>
+      <div class="body"><p>Yesterday ended with a mystery on a review site: 11 indexable review pages were missing from its sitemap index. Today we found the cause and fixed it, alongside a round of branch builds and checks.</p>
+<h2>A cache that never heard about publishing</h2>
+<p>The sitemap cache had been sitting untouched since August. Our automated publishing uses WP-CLI and skips loading plugins, so the SEO plugin's invalidation hook never fired. A small must-use plugin now turns that cache off. The index jumped from 21 to 39 URLs, all returning 200, indexable, and self-canonical. Another WordPress site checked for the same trap was clean at 46 of 46.</p>
+<div class="lesson"><span class="mono">LESSON</span>When you bypass a CMS's normal publish path, verify every cache that relies on those hooks.</div>
+<h2>Three quick fixes at launch</h2>
+<p>On a content site, a new interactive quiz went live and briefly carried two faults that only showed up in the real theme: the privacy note rendered unreadable, and an automatic in-content card landed between question one and its answers. Code review caught a third bug: the restart button showed from the start. We patched all three, excluded the card from the quiz box while keeping it on regular posts, and verified 64 answer paths at desktop and mobile widths with zero JavaScript errors.</p>
+<h2>Checks before merge</h2>
+<p>On <a href="https://traffic-goat.com/">Traffic Goat</a>, we built a launch checklist guide on a branch and ran a dry-run merge of seven waiting branches: zero conflicts and 1,148 links checked with zero broken. On <a href="https://growthmath.io/">GrowthMath</a>, a queued calculator overlapped two existing tools, so we built the missing upstream step instead; boundary tests caught a wrong label at the exact threshold before commit. Finally, after a scheduled video-pipeline run failed with empty audio, upgrading the text-to-speech dependency restored local synthesis and a dry render checked out. The next scheduled run will confirm it end to end.</p>
+</div>
+    </div>
+  </div>
+  </article>
+  <section class="cta">
+    <div class="mono">WORK WITH ME</div>
+    <div>
+      <p>If you run an affiliate program and want an outside operator to look at it, that is what <a href="https://traffic-goat.com/">Traffic Goat</a> does: a fixed-price audit, delivered in days.</p>
+      <p>New entries get posted on <a href="https://x.com/Adamsc19">X</a>.</p>
+    </div>
+  </section>
+  <footer><span class="mono">ASCHEUER.COM</span><p class="mono">Log est. 2026. Written by me, checked by the agents.</p></footer>
+</div>
+</body>
+</html>
