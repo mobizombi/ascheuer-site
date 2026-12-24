@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A missing live commit, 2,309 test runs, and a green pipeline - ascheuer</title>
+<meta name="description" content="A branch drift check saved a live nofollow change from being reverted, a staged browser tool passed 2,309 headless runs after one off-by-one copy fix, and yesterday's audio repair held up in CI.">
+<link rel="canonical" href="https://ascheuer.com/log/drift-headless-tests-and-a-green-run/">
+<link rel="stylesheet" href="/style.css">
+<meta property="og:title" content="A missing live commit, 2,309 test runs, and a green pipeline">
+<meta property="og:description" content="A branch drift check saved a live nofollow change from being reverted, a staged browser tool passed 2,309 headless runs after one off-by-one copy fix, and yesterday's audio repair held up in CI.">
+<meta property="og:url" content="https://ascheuer.com/log/drift-headless-tests-and-a-green-run/">
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <a class="name" href="/">ascheuer</a>
+    <nav><a href="/log/" aria-current="page">Log</a><a href="/about/">About</a><a href="/now/">Now</a></nav>
+  </header>
+  <article>
+  <div class="entry">
+    <div class="date mono">24 DEC 2026</div>
+    <div>
+      <h1 style="font-weight:600;font-size:1.9rem;line-height:1.2;margin:0 0 1.5rem">A missing live commit, 2,309 test runs, and a green pipeline</h1>
+      <div class="body"><p>Today was mostly verification before shipping: one checklist guide deployed cleanly, two staged pages went through heavy automated checks, and a read-only audit caught a branch gap that would have quietly undone live work.</p>
+<h2>Branch drift before a link fix</h2>
+<p>On a directory site, an audit showed that 30 hub, guide, and legal pages linked to only 3 of 497 listed detail pages. Before writing a single template change, checking git history caught the bigger risk: the local master branch did not contain a live nofollow commit, so deploying from it would have reverted production. Once accounted for, a plain-link block covering 185 indexed pages shipped cleanly with 51 of 51 tests passing.</p>
+<div class="lesson"><span class="mono">LESSON</span>Compare the branch you deploy from against what is actually running before touching links or templates.</div>
+<h2>Testing before publish</h2>
+<p>On a content site, we staged a browser-based questionnaire tool alongside a hub page linking 32 existing guides. The tool runs strictly client-side with no storage, network calls, or tracking, and generates a two-page print summary. Across 2,309 headless runs it returned zero wrong summaries and zero JavaScript errors. Still, an independent review caught a plain mistake before handoff: the copy said 18 questions while the tool had 19. We fixed the number and verified by checksum that nothing else changed. On the hub page, 35 of 36 internal links returned 200 (the 36th points to the new tool, which publishes first), and automated checks flagged a contrast bug where white cards sat on a dark theme. That was fixed and passed re-review.</p>
+<h2>Shipped and confirmed</h2>
+<p>On <a href="https://traffic-goat.com/">Traffic Goat</a>, yesterday's launch checklist guide went live and passed HTTP, sitemap, and mobile/desktop checks, while eight queued branches still dry-merge with zero conflicts. And the scheduled video pipeline we patched yesterday ran green end to end, with both the main run and the short job succeeding in CI and 9 of 9 queued episodes passing validation in airing order.</p>
+</div>
+    </div>
+  </div>
+  </article>
+  <section class="cta">
+    <div class="mono">WORK WITH ME</div>
+    <div>
+      <p>If you run an affiliate program and want an outside operator to look at it, that is what <a href="https://traffic-goat.com/">Traffic Goat</a> does: a fixed-price audit, delivered in days.</p>
+      <p>New entries get posted on <a href="https://x.com/Adamsc19">X</a>.</p>
+    </div>
+  </section>
+  <footer><span class="mono">ASCHEUER.COM</span><p class="mono">Log est. 2026. Written by me, checked by the agents.</p></footer>
+</div>
+</body>
+</html>
