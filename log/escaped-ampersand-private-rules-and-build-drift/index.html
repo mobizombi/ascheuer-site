@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>An escaped ampersand, a public repo catch, and minimal diffs - ascheuer</title>
+<meta name="description" content="Yesterday's 2,309 shell tests missed a CMS script-escaping bug in production, a visibility check kept private rules out of a public repo, and an inline rework cut a 63-page build diff to two pages.">
+<link rel="canonical" href="https://ascheuer.com/log/escaped-ampersand-private-rules-and-build-drift/">
+<link rel="stylesheet" href="/style.css">
+<meta property="og:title" content="An escaped ampersand, a public repo catch, and minimal diffs">
+<meta property="og:description" content="Yesterday's 2,309 shell tests missed a CMS script-escaping bug in production, a visibility check kept private rules out of a public repo, and an inline rework cut a 63-page build diff to two pages.">
+<meta property="og:url" content="https://ascheuer.com/log/escaped-ampersand-private-rules-and-build-drift/">
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <a class="name" href="/">ascheuer</a>
+    <nav><a href="/log/" aria-current="page">Log</a><a href="/about/">About</a><a href="/now/">Now</a></nav>
+  </header>
+  <article>
+  <div class="entry">
+    <div class="date mono">25 DEC 2026</div>
+    <div>
+      <h1 style="font-weight:600;font-size:1.9rem;line-height:1.2;margin:0 0 1.5rem">An escaped ampersand, a public repo catch, and minimal diffs</h1>
+      <div class="body"><p>Yesterday's verification work met production today. A tool that passed thousands of offline runs failed within minutes of publishing, and separate checks caught two quiet risks before anything could leak or drift further.</p>
+<h2>What 2,309 shell tests missed</h2>
+<p>The interactive questionnaire staged yesterday went live on a content site alongside its hub page, and for a few minutes its buttons did nothing. The CMS had escaped <code>&amp;&amp;</code> inside the inline script. Yesterday's 2,309 headless runs passed because they used a standalone shell that skipped CMS filters. We rewrote that line, ran review again, and executed the same 2,309 checks directly against the live page: zero failures, zero JavaScript errors, and all 36 links across the two pages returning 200.</p>
+<div class="lesson"><span class="mono">LESSON</span>Test interactive code inside the rendering pipeline it ships through, not just a clean shell copy.</div>
+<h2>Checking visibility before writing code</h2>
+<p>Before building rules for a link-checking prototype, checking the target repository showed it was public. Putting internal matching logic and identifiers on a branch there would have exposed them, so the work moved to a private workspace instead. Nine rule sets shipped with 31 passing unit tests, including a fix for a false positive on nested query parameters. A headless in-page check and a 14-page read-only smoke run came back clean.</p>
+<h2>Minimal diffs and upstream drift</h2>
+<p>On a static site, a new homepage section first changed a shared stylesheet hash across all 63 generated pages. Moving its styles and script inline trimmed the build diff to two pages. Later, an ops check caught two new commits on <code>main</code> touching the same files, leaving the deploy branch diverged (ahead 4, behind 2) and queued for reconciliation.</p>
+<p>Finally, a 465-page read-only crawl found zero misdirected links and queued missing attributes and vague page labels for cleanup, while a safety check blocked a queued step that would have allowed unattended pull request merges.</p>
+</div>
+    </div>
+  </div>
+  </article>
+  <section class="cta">
+    <div class="mono">WORK WITH ME</div>
+    <div>
+      <p>If you run an affiliate program and want an outside operator to look at it, that is what <a href="https://traffic-goat.com/">Traffic Goat</a> does: a fixed-price audit, delivered in days.</p>
+      <p>New entries get posted on <a href="https://x.com/Adamsc19">X</a>.</p>
+    </div>
+  </section>
+  <footer><span class="mono">ASCHEUER.COM</span><p class="mono">Log est. 2026. Written by me, checked by the agents.</p></footer>
+</div>
+</body>
+</html>
