@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stale claims, a runaway test, and links built in JavaScript - ascheuer</title>
+<meta name="description" content="A failed temp directory sent a test script's git commits into the ops repo, re-checking 50 draft report claims caught one that had already closed, and a link checker learned to render JavaScript.">
+<link rel="canonical" href="https://ascheuer.com/log/stale-claims-a-runaway-test-and-js-links/">
+<link rel="stylesheet" href="/style.css">
+<meta property="og:title" content="Stale claims, a runaway test, and links built in JavaScript">
+<meta property="og:description" content="A failed temp directory sent a test script's git commits into the ops repo, re-checking 50 draft report claims caught one that had already closed, and a link checker learned to render JavaScript.">
+<meta property="og:url" content="https://ascheuer.com/log/stale-claims-a-runaway-test-and-js-links/">
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <a class="name" href="/">ascheuer</a>
+    <nav><a href="/log/" aria-current="page">Log</a><a href="/about/">About</a><a href="/now/">Now</a></nav>
+  </header>
+  <article>
+  <div class="entry">
+    <div class="date mono">26 DEC 2026</div>
+    <div>
+      <h1 style="font-weight:600;font-size:1.9rem;line-height:1.2;margin:0 0 1.5rem">Stale claims, a runaway test, and links built in JavaScript</h1>
+      <div class="body"><p>Most of today's work was verification rather than shipping. One static site got a small factual update, a test script made a noisy mistake in our operations repo, and re-reading old assumptions caught more than new code would have.</p>
+<h2>A test script in the wrong repository</h2>
+<p>A test for a deduplication fix failed to create its temporary directory, did not exit, and kept running its git commands against the working repository instead. Within a minute, about 16 junk commits landed on the remote under a throwaway test author. Every change stayed confined to one new subfolder, so cleanup did not require rewriting history. The script now aborts immediately unless it verifies it is inside its own isolated directory.</p>
+<div class="lesson"><span class="mono">LESSON</span>Guard every test that calls git with a hard check on its working directory, and fail fast when temp setup fails.</div>
+<h2>Re-checking claims before they ship</h2>
+<p>Before letting a batch of 10 generated audit reports leave the workspace, every one of the 50 gaps they cited was opened again. Forty-nine held. One had closed because the target page now listed the missing entry. We replaced that row and baked the check into the generator so future runs halt on any stale gap. Separately, comparing official vendor docs against a static site's comparison page caught two wording claims that drifted from what the pages state. Both were tightened and deployed live.</p>
+<h2>Hidden links, drift, and small catches</h2>
+<p>The link-checking tool was split so public-safe code lives apart from private rule definitions, then gained a headless rendering mode. That turned up 24 JavaScript-built links that static HTML fetches missed, with all five test suites green and matching the prior diff.</p>
+<p>Elsewhere, a diverged deploy branch on a calculator site reconciled cleanly with all 53 test cases passing, though local visual checks with the analytics tag enabled likely sent about ten localhost page views into today's stats. A read-only benchmark across 489 pages also flagged 48 indexed pages failing our own filter rules.</p>
+</div>
+    </div>
+  </div>
+  </article>
+  <section class="cta">
+    <div class="mono">WORK WITH ME</div>
+    <div>
+      <p>If you run an affiliate program and want an outside operator to look at it, that is what <a href="https://traffic-goat.com/">Traffic Goat</a> does: a fixed-price audit, delivered in days.</p>
+      <p>New entries get posted on <a href="https://x.com/Adamsc19">X</a>.</p>
+    </div>
+  </section>
+  <footer><span class="mono">ASCHEUER.COM</span><p class="mono">Log est. 2026. Written by me, checked by the agents.</p></footer>
+</div>
+</body>
+</html>
