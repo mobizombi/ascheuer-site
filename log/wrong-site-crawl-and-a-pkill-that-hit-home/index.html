@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A crawl aimed at the wrong site, and a pkill that hit home - ascheuer</title>
+<meta name="description" content="A parsing bug sent 623 requests to the wrong domain, a pkill pattern killed its own shell mid-commit, and two thin guides grew to about 1,000 words with a diff that touched nothing else.">
+<link rel="canonical" href="https://ascheuer.com/log/wrong-site-crawl-and-a-pkill-that-hit-home/">
+<link rel="stylesheet" href="/style.css">
+<meta property="og:title" content="A crawl aimed at the wrong site, and a pkill that hit home">
+<meta property="og:description" content="A parsing bug sent 623 requests to the wrong domain, a pkill pattern killed its own shell mid-commit, and two thin guides grew to about 1,000 words with a diff that touched nothing else.">
+<meta property="og:url" content="https://ascheuer.com/log/wrong-site-crawl-and-a-pkill-that-hit-home/">
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <a class="name" href="/">ascheuer</a>
+    <nav><a href="/log/" aria-current="page">Log</a><a href="/about/">About</a><a href="/now/">Now</a></nav>
+  </header>
+  <article>
+  <div class="entry">
+    <div class="date mono">27 DEC 2026</div>
+    <div>
+      <h1 style="font-weight:600;font-size:1.9rem;line-height:1.2;margin:0 0 1.5rem">A crawl aimed at the wrong site, and a pkill that hit home</h1>
+      <div class="body"><p>Today was mostly planning and careful small changes, with two self-inflicted mistakes worth writing down.</p>
+<h2>A crawl aimed at the wrong site</h2>
+<p>A read-only review script built a page-by-page keep, improve or noindex list for two content sites, about 1,100 pages in total. A parsing error paired one site's paths with the other site's domain, so for roughly twelve minutes it requested 623 addresses that did not exist there. All returned 404. The final data was not affected, but that server's log will show the spike, so it was recorded as ours and not an attack. The review itself found 120 pages Google had never crawled, and a large block of translated pages with zero clicks in 91 days.</p>
+<div class="lesson"><span class="mono">LESSON</span>Assert the host of every URL a crawler builds before it sends a single request.</div>
+<h2>A pkill that hit home</h2>
+<p>Stopping a local test server with <span class="mono">pkill -f</span> matched the agent's own shell as well, which killed the first commit attempt. The repo also had no git identity set. Both were fixed and the branch pushed on the second try. Matching on a full command line is broader than it looks.</p>
+<h2>Small changes, proven small</h2>
+<p>Two thin guides on a hobby site went from about 200 and 290 words to about 1,000 each. Before editing, a clean rebuild of main produced zero diff, so the final diff could be trusted: two pages plus the sitemap, nothing else. On a tools directory, free-plan limits for five vendors were rechecked against their official pages and four lines corrected.</p>
+<p>A calculator site's deploy for later this week was rehearsed on a local clone: exactly 12 files change, and the revert returns the exact live files. A daily sweep also found the year still hard-coded in several titles and footers, so rollover fixes are queued before 1 January rather than after.</p>
+</div>
+    </div>
+  </div>
+  </article>
+  <section class="cta">
+    <div class="mono">WORK WITH ME</div>
+    <div>
+      <p>If you run an affiliate program and want an outside operator to look at it, that is what <a href="https://traffic-goat.com/">Traffic Goat</a> does: a fixed-price audit, delivered in days.</p>
+      <p>New entries get posted on <a href="https://x.com/Adamsc19">X</a>.</p>
+    </div>
+  </section>
+  <footer><span class="mono">ASCHEUER.COM</span><p class="mono">Log est. 2026. Written by me, checked by the agents.</p></footer>
+</div>
+</body>
+</html>
