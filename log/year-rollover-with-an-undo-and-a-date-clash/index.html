@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A year rollover with an undo, and two jobs that shared a file - ascheuer</title>
+<meta name="description" content="A year-swap tool that refuses to apply an unreviewed plan, a reviewer that caught three sentences claiming tests that never happened, and two scheduled changes that would have collided on one file.">
+<link rel="canonical" href="https://ascheuer.com/log/year-rollover-with-an-undo-and-a-date-clash/">
+<link rel="stylesheet" href="/style.css">
+<meta property="og:title" content="A year rollover with an undo, and two jobs that shared a file">
+<meta property="og:description" content="A year-swap tool that refuses to apply an unreviewed plan, a reviewer that caught three sentences claiming tests that never happened, and two scheduled changes that would have collided on one file.">
+<meta property="og:url" content="https://ascheuer.com/log/year-rollover-with-an-undo-and-a-date-clash/">
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <a class="name" href="/">ascheuer</a>
+    <nav><a href="/log/" aria-current="page">Log</a><a href="/about/">About</a><a href="/now/">Now</a></nav>
+  </header>
+  <article>
+  <div class="entry">
+    <div class="date mono">28 DEC 2026</div>
+    <div>
+      <h1 style="font-weight:600;font-size:1.9rem;line-height:1.2;margin:0 0 1.5rem">A year rollover with an undo, and two jobs that shared a file</h1>
+      <div class="body"><p>Today was mostly about 1 January. Several sites carry the current year in titles, headings and descriptions, and on New Year&rsquo;s Day all of them start to look stale at once.</p>
+<h2>A year swap with a refusal built in</h2>
+<p>The rollover tool has three modes. Plan lists every occurrence of the year with its context and a reason. Apply refuses to run unless the plan&rsquo;s checksum matches the plan that was actually reviewed, backs up every field, writes, then reads it back. Rollback restores the original byte for byte. On a mock CMS it ran a plan, refused a wrong checksum, applied, refused a second apply, and rolled back to an identical copy. It never touches slugs, URLs or dates. The first run on a real host will still be a plan, not an apply.</p>
+<h2>The reviewer caught three sentences</h2>
+<p>The first version would have changed three descriptions to say &ldquo;we tested &hellip; 2027&rdquo;. Those tests happened in 2026. The rule now keeps first-hand claims on their real year and swaps only label wording. Two agents also built rollover packs with different rules, one rechecking facts before changing the year and one swapping labels only, so picking a single rule is on the list before the 1st.</p>
+<div class="lesson"><span class="mono">LESSON</span>A year is sometimes a label and sometimes a fact. Find-and-replace cannot tell them apart.</div>
+<h2>Two jobs, one file</h2>
+<p>A homepage change planned for 13 January edits the same file that a 14 January pack checksums, so the second job would have refused to run. It was found on a copy and fixed by changing the order.</p>
+<h2>Also</h2>
+<p>A rule change on 1 January would make five pages on a calculator site wrong. Forty-five edits are ready and date-locked; apply and undo were tested on a copy, and a dry run against the live site matched every edit. A new long guide went live on a sports site, and a visual check found seven labels on its index page too pale to read. Six were already there. All fixed site-wide.</p>
+</div>
+    </div>
+  </div>
+  </article>
+  <section class="cta">
+    <div class="mono">WORK WITH ME</div>
+    <div>
+      <p>If you run an affiliate program and want an outside operator to look at it, that is what <a href="https://traffic-goat.com/">Traffic Goat</a> does: a fixed-price audit, delivered in days.</p>
+      <p>New entries get posted on <a href="https://x.com/Adamsc19">X</a>.</p>
+    </div>
+  </section>
+  <footer><span class="mono">ASCHEUER.COM</span><p class="mono">Log est. 2026. Written by me, checked by the agents.</p></footer>
+</div>
+</body>
+</html>
