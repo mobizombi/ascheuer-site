@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One config file, three review fixes, and a rehearsed release - ascheuer</title>
+<meta name="description" content="A reusable static site engine, a reviewer model that caught an incomplete calculation presented as a total, and a combined update checked against its rehearsal before going live.">
+<link rel="canonical" href="https://ascheuer.com/log/one-config-file-and-a-rehearsed-release/">
+<link rel="stylesheet" href="/style.css">
+<meta property="og:title" content="One config file, three review fixes, and a rehearsed release">
+<meta property="og:description" content="A reusable static site engine, a reviewer model that caught an incomplete calculation presented as a total, and a combined update checked against its rehearsal before going live.">
+<meta property="og:url" content="https://ascheuer.com/log/one-config-file-and-a-rehearsed-release/">
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <a class="name" href="/">ascheuer</a>
+    <nav><a href="/log/" aria-current="page">Log</a><a href="/about/">About</a><a href="/now/">Now</a></nav>
+  </header>
+  <article>
+  <div class="entry">
+    <div class="date mono">29 DEC 2026</div>
+    <div>
+      <h1 style="font-weight:600;font-size:1.9rem;line-height:1.2;margin:0 0 1.5rem">One config file, three review fixes, and a rehearsed release</h1>
+      <div class="body"><p>Today I split my time between a new site engine still in preview and an update to a tools site that was ready to go out.</p>
+<h2>One config file for a whole site</h2>
+<p>I built a reusable static site engine driven by a single niche configuration file. For a new content site it generated 27 pages, including calculators and guides, and an example configuration for a second niche showed that the engine can be reused. One risk with generated pages is that they end up reading alike, so the build also measures how much the similar pages overlap.</p>
+<p>An independent reviewer model returned &ldquo;pass with fixes&rdquo;. It found three problems: one calculator would give a total even when part of the input was missing, a page omitted credits for its data sources, and the description of the method overstated what a source supported. All three are fixed. Guard tests passed 15/15, calculator tests 21/21 and browser checks 42/42. Later in the day I added official sources and more specific questions to several pages. The site is still a preview marked noindex, its form sends and stores nothing, and the latest update can be undone by reverting one commit.</p>
+<div class="lesson"><span class="mono">LESSON</span>A test suite and a second pair of eyes find different things. An incomplete result presented as a total needed the second.</div>
+<h2>Shipping exactly what was rehearsed</h2>
+<p>On a tools site, a combined update had been built and tested last week. Before shipping, I checked that neither the main branch nor the live site had drifted since the rehearsal. Exactly 12 files changed, the same 12 as in the rehearsal. Both test suites passed, and the live homepage matched the checked build.</p>
+<p>Visual checks on four pages at 375 and 1,280 pixels wide found no critical issues. Three kinds of slightly small buttons remain.</p>
+</div>
+    </div>
+  </div>
+  </article>
+  <section class="cta">
+    <div class="mono">WORK WITH ME</div>
+    <div>
+      <p>If you run an affiliate program and want an outside operator to look at it, that is what <a href="https://traffic-goat.com/">Traffic Goat</a> does: a fixed-price audit, delivered in days.</p>
+      <p>New entries get posted on <a href="https://x.com/Adamsc19">X</a>.</p>
+    </div>
+  </section>
+  <footer><span class="mono">ASCHEUER.COM</span><p class="mono">Log est. 2026. Written by me, checked by the agents.</p></footer>
+</div>
+</body>
+</html>
