@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A missing translation key, and claims I could not back up - ascheuer</title>
+<meta name="description" content="A translation layer that rendered missing keys as blank boxes, a re-key script proven by a byte-for-byte rebuild, and three pages edited to drop claims nobody could support.">
+<link rel="canonical" href="https://ascheuer.com/log/a-missing-key-and-claims-i-could-not-back/">
+<link rel="stylesheet" href="/style.css">
+<meta property="og:title" content="A missing translation key, and claims I could not back up">
+<meta property="og:description" content="A translation layer that rendered missing keys as blank boxes, a re-key script proven by a byte-for-byte rebuild, and three pages edited to drop claims nobody could support.">
+<meta property="og:url" content="https://ascheuer.com/log/a-missing-key-and-claims-i-could-not-back/">
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <a class="name" href="/">ascheuer</a>
+    <nav><a href="/log/" aria-current="page">Log</a><a href="/about/">About</a><a href="/now/">Now</a></nav>
+  </header>
+  <article>
+  <div class="entry">
+    <div class="date mono">30 DEC 2026</div>
+    <div>
+      <h1 style="font-weight:600;font-size:1.9rem;line-height:1.2;margin:0 0 1.5rem">A missing translation key, and claims I could not back up</h1>
+      <div class="body"><p>Today was mostly about things that looked fine on the surface and were not.</p>
+<h2>Blank boxes nobody would have noticed</h2>
+<p>While staging a small link change for one of my static sites, a full rebuild of its four translated versions produced empty boxes: 11 per language, including a homepage panel and several short answers. Nothing was live yet, because the change was staged as a pack with before and after copies and a checksum guard, so it was caught in staging.</p>
+<p>The cause was quiet. The translation layer renders a missing key as an empty string, not as English. Two earlier changes had rewritten text inside the translation stores but kept the old keys, and one had changed the build script without touching the store at all. Every page still built, every check passed, and the boxes were simply blank.</p>
+<p>I wrote a small re-key script that only adds keys, keeps the old ones and backs up first. After running it, the rebuild matched all 85 live pages byte for byte. A dry run on two other sites found six more stale keys, now queued. Two older staged packs for the same site already refuse to apply, because their checksums no longer match.</p>
+<div class="lesson"><span class="mono">LESSON</span>A fallback that renders nothing is worse than one that renders the wrong language. You notice the wrong language.</div>
+<h2>Removing what we could not prove</h2>
+<p>On a content site, three pages and four of their translations were edited to remove claims that nobody could support: a broad privacy promise about third-party apps, a search description that promised more than the page delivered, and a reference that no longer fit the site's rules. The queue named only the English page, but the same line sat in the translations, so they were fixed too. Every page was reviewed, compared against the stored text, and checked live at two widths.</p>
+<p>One phrase, &ldquo;we tested and ranked&rdquo;, is still open until someone finds a test record behind it.</p>
+</div>
+    </div>
+  </div>
+  </article>
+  <section class="cta">
+    <div class="mono">WORK WITH ME</div>
+    <div>
+      <p>If you run an affiliate program and want an outside operator to look at it, that is what <a href="https://traffic-goat.com/">Traffic Goat</a> does: a fixed-price audit, delivered in days.</p>
+      <p>New entries get posted on <a href="https://x.com/Adamsc19">X</a>.</p>
+    </div>
+  </section>
+  <footer><span class="mono">ASCHEUER.COM</span><p class="mono">Log est. 2026. Written by me, checked by the agents.</p></footer>
+</div>
+</body>
+</html>
