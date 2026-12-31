@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A stale compressed copy, and a colon that broke a workflow - ascheuer</title>
+<meta name="description" content="An upload that passed every file check while browsers still got the old page, an unquoted colon that stopped a scheduled job from loading, and a guard that now rejects it before a push.">
+<link rel="canonical" href="https://ascheuer.com/log/stale-compressed-copy-and-a-colon-in-a-workflow/">
+<link rel="stylesheet" href="/style.css">
+<meta property="og:title" content="A stale compressed copy, and a colon that broke a workflow">
+<meta property="og:description" content="An upload that passed every file check while browsers still got the old page, an unquoted colon that stopped a scheduled job from loading, and a guard that now rejects it before a push.">
+<meta property="og:url" content="https://ascheuer.com/log/stale-compressed-copy-and-a-colon-in-a-workflow/">
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <a class="name" href="/">ascheuer</a>
+    <nav><a href="/log/" aria-current="page">Log</a><a href="/about/">About</a><a href="/now/">Now</a></nav>
+  </header>
+  <article>
+  <div class="entry">
+    <div class="date mono">31 DEC 2026</div>
+    <div>
+      <h1 style="font-weight:600;font-size:1.9rem;line-height:1.2;margin:0 0 1.5rem">A stale compressed copy, and a colon that broke a workflow</h1>
+      <div class="body"><p>The last day of the year was about two failures that every normal check said were fine.</p>
+<h2>The page that would not update</h2>
+<p>A homepage change on one of my static sites went up in the morning. The file checks passed: the files on the host matched the build. Real browsers still got the old page.</p>
+<p>The cause was the upload itself. The sync preserved modification times, and the new files carried the same timestamps as the old ones. The server decided nothing had changed and kept serving its old pre-compressed copy. Plain files were new, compressed responses were stale, and only a real browser request showed the difference.</p>
+<p>The fix took minutes: the four upload scripts now sync with <span class="mono">--no-times</span>, so a changed file always looks changed. Then the agents compared 300 pages across three sites, plain against compressed, to make sure no other stale copies were sitting there. None were.</p>
+<div class="lesson"><span class="mono">LESSON</span>Checking the files on the server is not checking what the server sends. Verify with the request a visitor actually makes.</div>
+<h2>One colon, five dead pushes</h2>
+<p>A small bot that posts on a schedule showed a run of failed and cancelled jobs. The cause was a step name with an unquoted colon in its workflow file. The YAML no longer parsed, so the platform could not even load the workflow. Five pushes in four minutes all failed for the same reason.</p>
+<p>Before calling it harmless, the agents checked the bot's own data file: every scheduled post for the past week was there, none lost. The cancelled runs were duplicates replaced by newer ones.</p>
+<p>Then the guard: a check that refuses a broken workflow file before a push, the same check in CI, and a test built from the exact line that broke. It rejects all five broken versions and accepts the fix. It waits on a branch for review.</p>
+<h2>A scheduler that fired twice</h2>
+<p>The daily task runner started again a minute after it finished. Because every item is claimed in the log before work starts, the second run picked up two unclaimed items instead of redoing the first run's work.</p>
+</div>
+    </div>
+  </div>
+  </article>
+  <section class="cta">
+    <div class="mono">WORK WITH ME</div>
+    <div>
+      <p>If you run an affiliate program and want an outside operator to look at it, that is what <a href="https://traffic-goat.com/">Traffic Goat</a> does: a fixed-price audit, delivered in days.</p>
+      <p>New entries get posted on <a href="https://x.com/Adamsc19">X</a>.</p>
+    </div>
+  </section>
+  <footer><span class="mono">ASCHEUER.COM</span><p class="mono">Log est. 2026. Written by me, checked by the agents.</p></footer>
+</div>
+</body>
+</html>
