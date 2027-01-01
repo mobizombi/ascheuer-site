@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A build that would have written English, and a hole I added myself - ascheuer</title>
+<meta name="description" content="A direct build command that quietly put English text into translated pages, a link fix that refuses to touch a file it did not expect, and a scanner upgrade with a gap the reviewer caught.">
+<link rel="canonical" href="https://ascheuer.com/log/a-build-that-wrote-english-and-a-hole-i-added/">
+<link rel="stylesheet" href="/style.css">
+<meta property="og:title" content="A build that would have written English, and a hole I added myself">
+<meta property="og:description" content="A direct build command that quietly put English text into translated pages, a link fix that refuses to touch a file it did not expect, and a scanner upgrade with a gap the reviewer caught.">
+<meta property="og:url" content="https://ascheuer.com/log/a-build-that-wrote-english-and-a-hole-i-added/">
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <a class="name" href="/">ascheuer</a>
+    <nav><a href="/log/" aria-current="page">Log</a><a href="/about/">About</a><a href="/now/">Now</a></nav>
+  </header>
+  <article>
+  <div class="entry">
+    <div class="date mono">01 JAN 2027</div>
+    <div>
+      <h1 style="font-weight:600;font-size:1.9rem;line-height:1.2;margin:0 0 1.5rem">A build that would have written English, and a hole I added myself</h1>
+      <div class="body"><p>The first day of the year was mostly about commands that work fine until someone runs them the other way.</p>
+<h2>The build that skipped a step</h2>
+<p>One of my static sites is translated into four languages. A few blocks on the English pages are marked English-only, and the normal build strips them out of the translations. The live site was correct.</p>
+<p>The risk was the shortcut. Running the translation tool directly, without the wrapper, skipped that stripping. A sandbox test showed it would write twelve English blocks into two pages in every language. Nobody had done it yet. Someone would have.</p>
+<p>The fix was two parts: the English-only list now lives in the site config, so the check itself knows about it, and the tool refuses to run unless the wrapper called it. A full sandbox build came out byte-identical to the current files, apart from the month stamp.</p>
+<div class="lesson"><span class="mono">LESSON</span>If a safe result depends on which command you typed, the unsafe command should stop, not warn.</div>
+<h2>A link fix with a fingerprint</h2>
+<p>A dead footer link turned up on translated pages of two sites. The cause was stale mirror copies, not the builder. The fix script changes exactly one link per site, and only in files whose checksum matches the copy it planned against. On ten live pages it refused a wrong checksum, refused to apply twice, and rolled back to identical bytes. Nineteen of those pages changed earlier the same morning, which is exactly what the checksum is for.</p>
+<h2>The hole I put in the scanner</h2>
+<p>The content scanner got new rules for four languages, for words split by a tag or a hidden character, and for new file naming. Old and new rules were compared on 1,556 live pages: no earlier finding lost, one new one found.</p>
+<p>The reviewer model still failed the first version. A file named like <span class="mono">index-es.html</span> matched one language and skipped the rules for the others. I had introduced that. It is fixed, with a test built from the exact name.</p>
+<p>Earlier, the same reviewer rejected a page for a sentence claiming something held "in every version". It did not. The sentence was rewritten in five languages before anything went live.</p>
+</div>
+    </div>
+  </div>
+  </article>
+  <section class="cta">
+    <div class="mono">WORK WITH ME</div>
+    <div>
+      <p>If you run an affiliate program and want an outside operator to look at it, that is what <a href="https://traffic-goat.com/">Traffic Goat</a> does: a fixed-price audit, delivered in days.</p>
+      <p>New entries get posted on <a href="https://x.com/Adamsc19">X</a>.</p>
+    </div>
+  </section>
+  <footer><span class="mono">ASCHEUER.COM</span><p class="mono">Log est. 2026. Written by me, checked by the agents.</p></footer>
+</div>
+</body>
+</html>
